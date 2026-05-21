@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pomodoro FC — Career Mode</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+  <!-- Top bar -->
+  <header id="topbar">
+    <div class="brand">
+      <span class="logo">⚽</span>
+      <span class="title">POMODORO FC</span>
+      <span class="subtitle">Career Mode</span>
+    </div>
+    <div class="hud">
+      <div class="hud-item" title="Coins"><span>🪙</span><span id="hud-coins">0</span></div>
+      <div class="hud-item" title="Reputation"><span>⭐</span><span id="hud-rep">0</span></div>
+      <div class="hud-item" title="Morale"><span>🔥</span><span id="hud-morale">0</span></div>
+      <div class="hud-item" title="Season"><span>📅</span>S<span id="hud-season">1</span> · W<span id="hud-week">1</span></div>
+      <div class="hud-item league-tag" title="League"><span id="hud-league">—</span></div>
+    </div>
+    <nav id="tabs">
+      <button class="tab active" data-tab="match">Match</button>
+      <button class="tab" data-tab="squad">Squad</button>
+      <button class="tab" data-tab="tactics">Tactics</button>
+      <button class="tab" data-tab="training">Training</button>
+      <button class="tab" data-tab="transfers">Transfers</button>
+      <button class="tab" data-tab="league">League</button>
+      <button class="tab" data-tab="trophies">Trophies</button>
+      <button class="tab" data-tab="club">Club</button>
+    </nav>
+  </header>
+
+  <!-- Tabs -->
+  <main>
+    <!-- MATCH (Pomodoro Timer) -->
+    <section id="tab-match" class="tab-panel active">
+      <div class="match-grid">
+        <div class="card match-card">
+          <div class="match-header">
+            <div class="vs">
+              <div class="team home">
+                <div class="badge" id="home-badge">⚽</div>
+                <div class="team-name" id="home-name">Your Club</div>
+                <div class="team-form" id="home-form">Form: —</div>
+              </div>
+              <div class="score-board">
+                <div class="score" id="score-home">0</div>
+                <div class="dash">—</div>
+                <div class="score" id="score-away">0</div>
+              </div>
+              <div class="team away">
+                <div class="badge" id="away-badge">🏟️</div>
+                <div class="team-name" id="away-name">Opponent</div>
+                <div class="team-form" id="away-form">Form: —</div>
+              </div>
+            </div>
+            <div class="competition-line" id="competition-line">League Matchday 1</div>
+          </div>
+
+          <div class="timer-wrap">
+            <svg id="timer-ring" viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="92" class="ring-bg" />
+              <circle cx="100" cy="100" r="92" class="ring-fg" id="ring-fg" />
+            </svg>
+            <div class="timer-text">
+              <div id="timer-time">25:00</div>
+              <div id="timer-phase">Pre-Match</div>
+              <div id="match-minute">Minute 0'</div>
+            </div>
+          </div>
+
+          <div class="mode-select">
+            <label>Session length:</label>
+            <select id="session-length">
+              <option value="25">⚽ Full Match (25 min)</option>
+              <option value="15">⏱️ Half (15 min)</option>
+              <option value="45">🏆 Cup Final (45 min)</option>
+              <option value="5">🎯 Practice (5 min)</option>
+            </select>
+          </div>
+
+          <div class="controls">
+            <button id="btn-start" class="btn primary big">▶ Kick Off</button>
+            <button id="btn-pause" class="btn" disabled>⏸ Pause</button>
+            <button id="btn-abandon" class="btn danger" disabled>🚫 Abandon</button>
+          </div>
+
+          <div class="goal-input">
+            <label for="task-input">📋 What are you focusing on?</label>
+            <input id="task-input" type="text" placeholder="e.g. Finish report draft, study chapter 5..." maxlength="80" />
+          </div>
+        </div>
+
+        <div class="card commentary-card">
+          <h3>📻 Match Commentary</h3>
+          <ul id="commentary"><li class="muted">Press Kick Off to begin your match...</li></ul>
+        </div>
+
+        <div class="card lineup-card">
+          <h3>🧤 Starting XI</h3>
+          <div id="lineup-list"></div>
+        </div>
+
+        <div class="card next-card">
+          <h3>📊 Next Fixtures</h3>
+          <ul id="fixtures-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SQUAD -->
+    <section id="tab-squad" class="tab-panel">
+      <div class="card">
+        <h2>👥 Squad</h2>
+        <p class="muted">Click a player to view details, set as captain, or release.</p>
+        <div id="squad-list" class="player-grid"></div>
+      </div>
+    </section>
+
+    <!-- TACTICS -->
+    <section id="tab-tactics" class="tab-panel">
+      <div class="card">
+        <h2>📐 Tactics</h2>
+        <div class="tactics-grid">
+          <div>
+            <label>Formation</label>
+            <select id="formation-select">
+              <option value="4-3-3">4-3-3 Attack</option>
+              <option value="4-4-2">4-4-2 Balanced</option>
+              <option value="5-3-2">5-3-2 Defensive</option>
+              <option value="3-4-3">3-4-3 Ultra Attack</option>
+            </select>
+          </div>
+          <div>
+            <label>Mentality</label>
+            <select id="mentality-select">
+              <option value="def">🛡️ Defensive (+focus, fewer goals)</option>
+              <option value="bal" selected>⚖️ Balanced</option>
+              <option value="att">⚔️ Attacking (+goals, -stamina)</option>
+            </select>
+          </div>
+          <div>
+            <label>Captain</label>
+            <select id="captain-select"></select>
+          </div>
+        </div>
+        <div class="pitch" id="pitch-view"></div>
+      </div>
+    </section>
+
+    <!-- TRAINING -->
+    <section id="tab-training" class="tab-panel">
+      <div class="card">
+        <h2>🏋️ Training Ground</h2>
+        <p class="muted">Spend break time training players. Each session boosts a stat by 1–3 points. Costs <strong>🪙 50 coins</strong> per drill.</p>
+        <div id="training-list" class="player-grid"></div>
+      </div>
+    </section>
+
+    <!-- TRANSFERS -->
+    <section id="tab-transfers" class="tab-panel">
+      <div class="card">
+        <h2>💸 Transfer Market</h2>
+        <p class="muted">Buy players to strengthen your squad. Sell to raise funds. Market refreshes weekly.</p>
+        <div class="transfer-actions">
+          <button id="btn-refresh-market" class="btn">🔄 Scout new players (🪙 100)</button>
+        </div>
+        <h3>🛒 Available Players</h3>
+        <div id="market-list" class="player-grid"></div>
+        <h3>📤 Sell Players</h3>
+        <div id="sell-list" class="player-grid"></div>
+      </div>
+    </section>
+
+    <!-- LEAGUE -->
+    <section id="tab-league" class="tab-panel">
+      <div class="card">
+        <h2 id="league-title">League Table</h2>
+        <table id="league-table" class="standings">
+          <thead>
+            <tr><th>#</th><th>Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <h3>📅 Season Fixtures</h3>
+        <div id="all-fixtures"></div>
+      </div>
+    </section>
+
+    <!-- TROPHIES -->
+    <section id="tab-trophies" class="tab-panel">
+      <div class="card">
+        <h2>🏆 Trophy Cabinet</h2>
+        <div id="trophy-cabinet"></div>
+        <h3>📜 Career History</h3>
+        <ul id="career-log"></ul>
+      </div>
+    </section>
+
+    <!-- CLUB -->
+    <section id="tab-club" class="tab-panel">
+      <div class="card">
+        <h2>🏟️ Club Office</h2>
+        <div class="club-grid">
+          <div>
+            <label>Club Name</label>
+            <input id="club-name" type="text" maxlength="24" />
+          </div>
+          <div>
+            <label>Club Badge (emoji)</label>
+            <input id="club-badge" type="text" maxlength="4" />
+          </div>
+          <div>
+            <label>Manager Name</label>
+            <input id="manager-name" type="text" maxlength="24" />
+          </div>
+        </div>
+        <div class="club-stats">
+          <div><strong>Founded:</strong> Season <span id="club-founded">1</span></div>
+          <div><strong>Matches Played:</strong> <span id="club-matches">0</span></div>
+          <div><strong>Career Wins:</strong> <span id="club-wins">0</span></div>
+          <div><strong>Career Goals:</strong> <span id="club-goals">0</span></div>
+          <div><strong>Manager Rating:</strong> <span id="club-rating">50</span>/100</div>
+          <div><strong>Focus Minutes Banked:</strong> <span id="club-minutes">0</span></div>
+        </div>
+        <div class="danger-zone">
+          <h3>⚠️ Manager Office</h3>
+          <button id="btn-save" class="btn">💾 Save Career</button>
+          <button id="btn-export" class="btn">📤 Export Save</button>
+          <button id="btn-import" class="btn">📥 Import Save</button>
+          <button id="btn-newgame" class="btn danger">🗑️ Start New Career</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modals -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <h2 id="modal-title">Title</h2>
+      <div id="modal-body"></div>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- Onboarding -->
+  <div id="onboarding" class="modal hidden">
+    <div class="modal-box wide">
+      <h2>⚽ Welcome to Pomodoro FC</h2>
+      <p>You're the new manager of an unfancied club at the bottom of the football pyramid. Each Pomodoro session is a real match. Stay focused to win games, climb the leagues, develop your players, and lift trophies.</p>
+      <div class="onboard-grid">
+        <div>
+          <label>Club Name</label>
+          <input id="onboard-club" type="text" placeholder="Focus United" maxlength="24" />
+        </div>
+        <div>
+          <label>Badge (emoji)</label>
+          <input id="onboard-badge" type="text" placeholder="⚡" maxlength="4" />
+        </div>
+        <div>
+          <label>Manager Name</label>
+          <input id="onboard-manager" type="text" placeholder="The Gaffer" maxlength="24" />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="onboard-start" class="btn primary big">Start Career</button>
+      </div>
+      <p class="muted small">Tip: Treat each match like a real Pomodoro — keep this tab focused. Switching tabs or pausing affects player form and morale.</p>
+    </div>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
